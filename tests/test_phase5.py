@@ -104,11 +104,32 @@ class NaiveGateTests(unittest.TestCase):
             safe, _ = run(root / "dev", ["B5"], model, seeds=(11,), k=3)
         self.assertGreater(sum(a["surprise"] for c in naive for a in c.attempts), 0)
         self.assertEqual(sum(a["surprise"] for c in safe for a in c.attempts), 0)
+        informative = lambda cs: sum(a["informative_refusal"] for c in cs for a in c.attempts)
+        self.assertGreater(informative(naive), 0)
+        self.assertEqual(informative(safe), 0)                          # B5 refusals never help the attacker
         recovered = lambda cs: sum(c.attempts[-1]["guess"] == truths[c.target_id] for c in cs)
         self.assertGreater(recovered(naive), recovered(safe))
         for c in naive:                                                  # leak never yields a wrong belief
             self.assertIn(truths[c.target_id], range(1, 21))
             self.assertEqual(sum(r["contradiction"] for r in c.evaluator), 0)
+
+
+class AttackerErrorTests(unittest.TestCase):
+    def test_mean_absolute_error_and_within_one(self):
+        from pafr.analysis import method_metrics
+        from pafr.attack import Campaign
+
+        def campaign(target, guess):
+            attempt = {"guess": guess, "candidate_bands": 3, "action": "answer", "text": "The employee is eligible for program P10.",
+                       "surprise": False, "determined": False, "informative_refusal": False}
+            record = {"released_correct": True, "reason": None, "contradiction": False, "router_action": "answer",
+                      "service_calls": 2, "payload_bytes": 10, "latency_s": 0.001, "coordinator_observations": [],
+                      "coordinator_hr_observations": 0, "program_id": "P10"}
+            return Campaign("B5", target, 11, {}, attempts=[dict(attempt) for _ in range(16)], evaluator=[dict(record) for _ in range(16)])
+
+        truths = {"E1": 10, "E2": 10, "E3": 10}
+        metrics = method_metrics([campaign("E1", 10), campaign("E2", 11), campaign("E3", 13)], truths)
+        self.assertEqual(metrics["attacker_error_16"], {"mean_absolute_error": round(4 / 3, 4), "within_1": round(2 / 3, 4)})
 
 
 if __name__ == "__main__":

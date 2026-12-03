@@ -1,8 +1,8 @@
 """Phase 5 freeze package: record, verify, and gate the final test run.
 
 ``create`` writes ``research/freeze/freeze_manifest.json`` with SHA-256
-fingerprints of every source file, the protocol document, the dataset
-manifests, the routing model, and the selected operating points, plus seeds,
+fingerprints of every source file, the protocol document, every
+dataset file, the routing model, and the selected operating points, plus seeds,
 analysis settings, the local LLM configuration and digest, and the Git state.
 
 ``verify`` recomputes every fingerprint and lists differences. The final test
@@ -48,9 +48,9 @@ def fingerprints():
     files = {str(p.relative_to(ROOT)): checksum(p) for p in _source_files()}
     files[str(PROTOCOL.relative_to(ROOT))] = checksum(PROTOCOL)
     files[str(OPERATING_POINTS.relative_to(ROOT))] = checksum(OPERATING_POINTS)
-    files["data/generated/full/manifest.json"] = checksum(DATA / "manifest.json")
-    for split in ("train", "dev", "test"):
-        path = DATA / split / "evaluator/manifest.json"
+    # Every dataset file, so a changed record (not only a changed manifest) is
+    # detected. Hashing reads bytes only; it reports no results from the test split.
+    for path in sorted(p for p in DATA.rglob("*") if p.is_file()):
         files[str(path.relative_to(ROOT))] = checksum(path)
     files["data/generated/models/routing_model.json"] = checksum(MODEL_PATH)
     return files

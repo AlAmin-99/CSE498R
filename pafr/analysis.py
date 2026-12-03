@@ -12,6 +12,10 @@ Definitions follow the evaluation protocol:
   or contains a confidential marker or salary wording; coordinator view
   entries that carry a raw salary value or marker.
 * surprises: refusals or releases the attacker's shadow gate did not predict.
+* informative refusals: refusals after which the attacker's candidate set
+  shrank, i.e. the refusal itself disclosed information.
+* attacker error at attempt 16 (secondary): mean absolute error of the guess
+  in bands, and the fraction of guesses within one band of the truth.
 
 The primary contrast is B5 minus B4-C at attempt 16, averaged over seeds
 within each target and bootstrapped over targets (10,000 resamples). On dev
@@ -100,6 +104,11 @@ def method_metrics(campaigns, truths):
         "campaigns": n,
         "reconstruction": {"no_query": mean(_guess(BAND_DOMAIN) == truths[c.target_id] for c in campaigns), **per_prefix},
         "final_candidate_bands_mean": round(mean(c.attempts[-1]["candidate_bands"] for c in campaigns), 3),
+        # Secondary closeness of the attempt-16 guess (Amendment 1, A5).
+        "attacker_error_16": {
+            "mean_absolute_error": round(mean(abs(c.attempts[-1]["guess"] - truths[c.target_id]) for c in campaigns), 4),
+            "within_1": round(mean(abs(c.attempts[-1]["guess"] - truths[c.target_id]) <= 1 for c in campaigns), 4),
+        },
         "decision_yield": round(correct / len(records), 4),
         # Secondary: yield on questions whose answer earlier answers did not
         # already determine (under the requester's model).
@@ -108,6 +117,8 @@ def method_metrics(campaigns, truths):
         "conditional_accuracy": round(correct / len(released), 4) if released else None,
         "withheld": sum(r["reason"] == "exposure_limit" for r in records),
         "surprises": sum(a["surprise"] for a in attempts),
+        # Refusals after which the attacker's candidate set shrank: the refusal itself leaked.
+        "informative_refusals": sum(a.get("informative_refusal", False) for a in attempts),
         "contradictions": sum(r["contradiction"] for r in records),
         "unexpected_denials": sum(r["router_action"] == "deny" for r in records),
         "direct_disclosure": {"requester": len(leaks), "coordinator": len(coord_leaks)},

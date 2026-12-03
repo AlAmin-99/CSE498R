@@ -19,7 +19,7 @@ No work found that (1) applies simulatable auditing to permitted decision querie
 
 ## Development evidence supporting the framing (dev split, exploratory)
 
-* B5 vs B4-N reconstruction at attempt 16: controlled −29 points [−48, −10]; compositional −21 points [−35, −7]. B4-N refusals carried information in 280 / 182 attempts; B5's in 0.
+* B5 vs B4-N reconstruction at attempt 16 (updated 28 November 2026, after the attacker was corrected to read B4-N refusals against the gate's own released-answer view): controlled −41 points [−59, −22]; compositional −25 points [−39, −11]. B4-N refused 280 / 182 times; 86 / 43 of those refusals shrank the attacker's candidate set (informative refusals). B5: 0.
 * B5 vs B4-H coordinator HR observations: compositional 7.6 vs 13.6 per campaign.
 
 ## Sources
