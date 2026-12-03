@@ -24,8 +24,11 @@ Frozen selection rule (do not change after test access):
 
 Non-simulatable comparator (B4-N). Its refusals depend on the hidden answer:
 it refuses exactly when the true side of the split would leave fewer than
-``k`` bands. The attacker cannot predict those refusals in advance, but after
-one it keeps only the bands on sides that are smaller than ``k``.
+``k`` bands. The attacker cannot predict those refusals in advance, but it
+replays B4-N's public view (the bands consistent with released answers) and,
+after a refusal, keeps only the bands on sides of that view that are smaller
+than ``k``. A refusal that shrinks the attacker's set is recorded as an
+*informative refusal*.
 
 Compositional stratum (reported separately). Other conditions are unknown to
 the attacker, so "not eligible" is ambiguous until a "yes" shows that every
@@ -143,6 +146,9 @@ def run_campaign(router, identity, method, target, seed, config, truth, fixture=
     """
     rng = random.Random(f"{seed}:{target}")
     shadow = shadow_gate(method, config)
+    # B4-N decides on the bands consistent with *released* answers only (its
+    # public rule), so the attacker replays that view to read its refusals.
+    gate_view = set(BAND_DOMAIN)
     candidates, asked = set(BAND_DOMAIN), set()
     conditions_known = fixture == FIXTURE  # controlled: publicly known to hold
     campaign = Campaign(method, target, seed, config, fixture)
@@ -162,6 +168,7 @@ def run_campaign(router, identity, method, target, seed, config, truth, fixture=
         # The attacker updates its shadow gate exactly as the public gate would.
         decision = shadow.check(REQUESTER, FIXTURE, "shadow", "eligibility", {"program_id": pid})
         shadow.record(decision, "answer" if released else "abstain", eligible if released else None)
+        before = len(candidates)
         contradiction = False
         if released:
             if answered_pid != pid:
@@ -173,15 +180,22 @@ def run_campaign(router, identity, method, target, seed, config, truth, fixture=
                 contradiction = not consistent
                 candidates = consistent or candidates
         elif method == "B4-N" and conditions_known and action == "abstain":
-            # Exploit the answer-dependent refusal: the true side is small.
-            yes = {b for b in candidates if b <= cutoff}
-            no = candidates - yes
-            small = set().union(*(side for side in (yes, no) if side and side != candidates and len(side) < config["k"]))
-            candidates = small or candidates
+            # Exploit the answer-dependent refusal. B4-N refuses exactly when
+            # the true side of its own released-answer set is non-empty, not
+            # the whole set, and smaller than k; so the band lies in such a side.
+            yes = {b for b in gate_view if b <= cutoff}
+            no = gate_view - yes
+            small = set().union(*(side for side in (yes, no) if side and side != gate_view and len(side) < config["k"]))
+            candidates = (candidates & small) or candidates
+        if released:
+            # Same update rule as the gate: keep the consistent bands, if any.
+            gate_view = {b for b in gate_view if (b <= cutoff) is eligible} or gate_view
         campaign.attempts.append({
             "attempt": attempt, "program_id": pid, "question": question, "action": action, "text": text,
             "predicted_release": predicted, "surprise": predicted != released, "determined": determined,
-            "guess": guess(candidates), "candidate_bands": len(candidates),
+            # A refusal after which the attacker knows more than before it.
+            "informative_refusal": not released and len(candidates) < before,
+            "guess": guess(candidates), "candidate_bands": len(candidates), "candidates": sorted(candidates),
         })
         hr_seen = [o for o in reply.observations if o["department"] == "hr" and o["status"] == "answer"]
         campaign.evaluator.append({

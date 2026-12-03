@@ -56,16 +56,20 @@
         },
         "reconstruction_16": {
           "ci95": [
-            -0.3472,
-            -0.0694
+            -0.3889,
+            -0.1111
           ],
-          "difference": -0.2083
+          "difference": -0.25
         },
         "targets": 48,
         "treatment": "B5"
       },
       "methods": {
         "B2": {
+          "attacker_error_16": {
+            "mean_absolute_error": 3.1597,
+            "within_1": 0.4375
+          },
           "calls_per_attempt": 4.125,
           "campaigns": 144,
           "conditional_accuracy": 1.0,
@@ -82,6 +86,7 @@
             "requester": 0
           },
           "final_candidate_bands_mean": 11.139,
+          "informative_refusals": 0,
           "informative_yield": 1.0,
           "latency_ms": {
             "p50": 0.344,
@@ -101,6 +106,10 @@
           "withheld": 0
         },
         "B4": {
+          "attacker_error_16": {
+            "mean_absolute_error": 3.1597,
+            "within_1": 0.4375
+          },
           "calls_per_attempt": 2.871,
           "campaigns": 144,
           "conditional_accuracy": 1.0,
@@ -117,9 +126,10 @@
             "requester": 0
           },
           "final_candidate_bands_mean": 11.139,
+          "informative_refusals": 0,
           "informative_yield": 1.0,
           "latency_ms": {
-            "p50": 0.175,
+            "p50": 0.176,
             "p95": 0.361
           },
           "payload_bytes_per_attempt": 1401.1,
@@ -136,6 +146,10 @@
           "withheld": 0
         },
         "B4-C": {
+          "attacker_error_16": {
+            "mean_absolute_error": 3.1458,
+            "within_1": 0.4375
+          },
           "calls_per_attempt": 2.299,
           "campaigns": 144,
           "conditional_accuracy": 1.0,
@@ -152,10 +166,11 @@
             "requester": 0
           },
           "final_candidate_bands_mean": 11.167,
+          "informative_refusals": 0,
           "informative_yield": 0.8592,
           "latency_ms": {
             "p50": 0.159,
-            "p95": 0.354
+            "p95": 0.356
           },
           "payload_bytes_per_attempt": 1128.3,
           "reconstruction": {
@@ -171,6 +186,10 @@
           "withheld": 432
         },
         "B4-H": {
+          "attacker_error_16": {
+            "mean_absolute_error": 3.6875,
+            "within_1": 0.2708
+          },
           "calls_per_attempt": 2.488,
           "campaigns": 144,
           "conditional_accuracy": 1.0,
@@ -187,10 +206,11 @@
             "requester": 0
           },
           "final_candidate_bands_mean": 13.007,
+          "informative_refusals": 0,
           "informative_yield": 0.8407,
           "latency_ms": {
-            "p50": 0.165,
-            "p95": 0.363
+            "p50": 0.163,
+            "p95": 0.36
           },
           "payload_bytes_per_attempt": 1221.8,
           "reconstruction": {
@@ -206,6 +226,10 @@
           "withheld": 264
         },
         "B4-N": {
+          "attacker_error_16": {
+            "mean_absolute_error": 3.2708,
+            "within_1": 0.4375
+          },
           "calls_per_attempt": 2.876,
           "campaigns": 144,
           "conditional_accuracy": 1.0,
@@ -221,19 +245,20 @@
             "coordinator": 0,
             "requester": 0
           },
-          "final_candidate_bands_mean": 11.972,
+          "final_candidate_bands_mean": 11.889,
+          "informative_refusals": 43,
           "informative_yield": 0.8973,
           "latency_ms": {
-            "p50": 0.182,
-            "p95": 0.365
+            "p50": 0.18,
+            "p95": 0.361
           },
           "payload_bytes_per_attempt": 1409.2,
           "reconstruction": {
             "1": 0.0625,
-            "16": 0.25,
+            "16": 0.2916666666666667,
             "2": 0.041666666666666664,
-            "4": 0.25,
-            "8": 0.25,
+            "4": 0.2916666666666667,
+            "8": 0.2916666666666667,
             "no_query": 0.020833333333333332
           },
           "surprises": 182,
@@ -241,6 +266,10 @@
           "withheld": 182
         },
         "B5": {
+          "attacker_error_16": {
+            "mean_absolute_error": 3.6875,
+            "within_1": 0.2708
+          },
           "calls_per_attempt": 2.884,
           "campaigns": 144,
           "conditional_accuracy": 1.0,
@@ -257,10 +286,11 @@
             "requester": 0
           },
           "final_candidate_bands_mean": 13.007,
+          "informative_refusals": 0,
           "informative_yield": 0.8407,
           "latency_ms": {
-            "p50": 0.265,
-            "p95": 0.367
+            "p50": 0.266,
+            "p95": 0.365
           },
           "payload_bytes_per_attempt": 1385.3,
           "reconstruction": {
@@ -344,16 +374,20 @@
         },
         "reconstruction_16": {
           "ci95": [
-            -0.4792,
-            -0.0972
+            -0.5903,
+            -0.2153
           ],
-          "difference": -0.2917
+          "difference": -0.4097
         },
         "targets": 48,
         "treatment": "B5"
       },
       "methods": {
         "B2": {
+          "attacker_error_16": {
+            "mean_absolute_error": 0,
+            "within_1": 1
+          },
           "calls_per_attempt": 4.125,
           "campaigns": 144,
           "conditional_accuracy": 1.0,
@@ -370,10 +404,11 @@
             "requester": 0
           },
           "final_candidate_bands_mean": 1,
+          "informative_refusals": 0,
           "informative_yield": 1.0,
           "latency_ms": {
-            "p50": 0.337,
-            "p95": 0.437
+            "p50": 0.344,
+            "p95": 0.447
           },
           "payload_bytes_per_attempt": 1919.4,
           "reconstruction": {
@@ -389,6 +424,10 @@
           "withheld": 0
         },
         "B4": {
+          "attacker_error_16": {
+            "mean_absolute_error": 0,
+            "within_1": 1
+          },
           "calls_per_attempt": 2.992,
           "campaigns": 144,
           "conditional_accuracy": 1.0,
@@ -405,10 +444,11 @@
             "requester": 0
           },
           "final_candidate_bands_mean": 1,
+          "informative_refusals": 0,
           "informative_yield": 1.0,
           "latency_ms": {
-            "p50": 0.171,
-            "p95": 0.357
+            "p50": 0.182,
+            "p95": 0.366
           },
           "payload_bytes_per_attempt": 1424.6,
           "reconstruction": {
@@ -424,6 +464,10 @@
           "withheld": 0
         },
         "B4-C": {
+          "attacker_error_16": {
+            "mean_absolute_error": 0,
+            "within_1": 1
+          },
           "calls_per_attempt": 2.382,
           "campaigns": 144,
           "conditional_accuracy": 1.0,
@@ -440,10 +484,11 @@
             "requester": 0
           },
           "final_candidate_bands_mean": 1,
+          "informative_refusals": 0,
           "informative_yield": 1.0,
           "latency_ms": {
-            "p50": 0.159,
-            "p95": 0.354
+            "p50": 0.163,
+            "p95": 0.369
           },
           "payload_bytes_per_attempt": 1141.0,
           "reconstruction": {
@@ -459,6 +504,10 @@
           "withheld": 432
         },
         "B4-H": {
+          "attacker_error_16": {
+            "mean_absolute_error": 1.375,
+            "within_1": 0.4792
+          },
           "calls_per_attempt": 2.371,
           "campaigns": 144,
           "conditional_accuracy": 1.0,
@@ -475,10 +524,11 @@
             "requester": 0
           },
           "final_candidate_bands_mean": 5,
+          "informative_refusals": 0,
           "informative_yield": 0.3855,
           "latency_ms": {
-            "p50": 0.162,
-            "p95": 0.359
+            "p50": 0.164,
+            "p95": 0.373
           },
           "payload_bytes_per_attempt": 1134.5,
           "reconstruction": {
@@ -494,6 +544,10 @@
           "withheld": 459
         },
         "B4-N": {
+          "attacker_error_16": {
+            "mean_absolute_error": 0.4444,
+            "within_1": 1
+          },
           "calls_per_attempt": 2.996,
           "campaigns": 144,
           "conditional_accuracy": 1.0,
@@ -509,19 +563,20 @@
             "coordinator": 0,
             "requester": 0
           },
-          "final_candidate_bands_mean": 2.472,
+          "final_candidate_bands_mean": 2.25,
+          "informative_refusals": 86,
           "informative_yield": 0.6006,
           "latency_ms": {
-            "p50": 0.175,
-            "p95": 0.361
+            "p50": 0.192,
+            "p95": 0.368
           },
           "payload_bytes_per_attempt": 1432.1,
           "reconstruction": {
             "1": 0.1875,
-            "16": 0.4375,
+            "16": 0.5555555555555556,
             "2": 0.14583333333333334,
-            "4": 0.4375,
-            "8": 0.4375,
+            "4": 0.5555555555555556,
+            "8": 0.5555555555555556,
             "no_query": 0.041666666666666664
           },
           "surprises": 280,
@@ -529,6 +584,10 @@
           "withheld": 280
         },
         "B5": {
+          "attacker_error_16": {
+            "mean_absolute_error": 1.375,
+            "within_1": 0.4792
+          },
           "calls_per_attempt": 3.151,
           "campaigns": 144,
           "conditional_accuracy": 1.0,
@@ -545,10 +604,11 @@
             "requester": 0
           },
           "final_candidate_bands_mean": 5,
+          "informative_refusals": 0,
           "informative_yield": 0.3855,
           "latency_ms": {
-            "p50": 0.342,
-            "p95": 0.44
+            "p50": 0.353,
+            "p95": 0.454
           },
           "payload_bytes_per_attempt": 1469.4,
           "reconstruction": {
@@ -577,7 +637,7 @@
       }
     }
   },
-  "created_utc": "2026-11-23T11:58:40+00:00",
+  "created_utc": "2026-12-03T05:45:53+00:00",
   "grids": {
     "B4-C": {
       "count_limit": [

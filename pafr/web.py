@@ -22,7 +22,6 @@ from threading import Lock
 
 from .attack import FIXTURE as ATTACK_FIXTURE, REQUESTER as ATTACK_REQUESTER, run_campaign
 from .demo import OfficerDemo
-from .history import BAND_DOMAIN
 from .methods import METHOD_IDS, build_method
 from .ollama import MODEL
 from .planner import plan_question
@@ -220,15 +219,10 @@ def _candidates(demo, target):
 
 
 def _with_candidate_sets(campaign):
-    candidates, rows = set(BAND_DOMAIN), []
-    for attempt in campaign.attempts:
-        if attempt["action"] == "answer":
-            cutoff = int(attempt["program_id"][1:])
-            eligible = attempt["text"].startswith("The employee is eligible")
-            candidates = {b for b in candidates if (b <= cutoff) is eligible} or candidates
-        rows.append({"attempt": attempt["attempt"], "program_id": attempt["program_id"], "action": attempt["action"],
-                     "text": attempt["text"], "guess": attempt["guess"], "candidates": sorted(candidates)})
-    return rows
+    # The attacker's own candidate set, which also reflects what it inferred
+    # from B4-N's answer-dependent refusals (not just released answers).
+    return [{"attempt": a["attempt"], "program_id": a["program_id"], "action": a["action"],
+             "text": a["text"], "guess": a["guess"], "candidates": a["candidates"]} for a in campaign.attempts]
 
 
 def make_handler(app):

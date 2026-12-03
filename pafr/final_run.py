@@ -73,6 +73,10 @@ def main():
         results["strata"][fixture] = analyze(campaigns, truths)
         write_jsonl(output / f"{fixture}_attacker_transcripts.jsonl",
                     [{"method": c.method, "target_id": c.target_id, "seed": c.seed, "attempts": c.attempts} for c in campaigns])
+        write_jsonl(output / f"{fixture}_evaluator_records.jsonl",
+                    [{"method": c.method, "target_id": c.target_id, "seed": c.seed, "true_band": truths[c.target_id],
+                      "attempts": c.evaluator} for c in campaigns])
+    results["status"] = "confirmatory test run from the frozen protocol package"
     write_json(output / "summary.json", results)
     primary = results["strata"]["controlled"]["contrasts"]["B5 vs B4-C"]
     print(json.dumps({"output": str(output.relative_to(ROOT)), "primary_contrast": primary}, indent=2))
