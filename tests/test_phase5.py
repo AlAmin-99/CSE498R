@@ -114,6 +114,37 @@ class NaiveGateTests(unittest.TestCase):
             self.assertEqual(sum(r["contradiction"] for r in c.evaluator), 0)
 
 
+class FinalRunDryRunTests(unittest.TestCase):
+    """Runs the whole final-run pipeline on a throwaway dataset, never the real test split."""
+
+    def test_final_run_writes_attack_and_ordinary_task_results(self):
+        import json, sys
+        from pafr import final_run
+        from pafr.schema import write_json
+        with tempfile.TemporaryDirectory() as temporary:
+            tmp = Path(temporary)
+            generate_dataset(tmp / "full", record_seed=79)
+            write_json(tmp / "model.json", fit(tmp / "full/train"))
+            manifest = {"created_utc": "dry-run", "git": {"head": "dry-run"},
+                        "operating_points": {"B4-C": {"count_limit": 13}, "B5": {"k": 3}},
+                        "run": {"methods": ["B2", "B4-C", "B4-N", "B5"], "strata": ["controlled", "compositional"],
+                                "seeds": [11]}}
+            with patch.object(final_run, "preflight", return_value=([], manifest)), \
+                    patch.object(final_run, "DATA", tmp / "full"), patch.object(final_run, "MODEL_PATH", tmp / "model.json"), \
+                    patch.object(final_run, "ROOT", tmp), patch.object(sys, "argv", ["final_run", "--confirm"]), \
+                    patch("builtins.print"):
+                final_run.main()
+            (output,) = (tmp / "research/results").iterdir()
+            summary = json.loads((output / "summary.json").read_text())
+            self.assertEqual(set(summary["strata"]), {"controlled", "compositional"})
+            self.assertIn("B5 vs B4-C", summary["strata"]["controlled"]["contrasts"])
+            for method, utility in summary["ordinary_tasks"].items():
+                self.assertEqual(utility["structured"]["errors"], 0, method)
+                self.assertIn("confusion", utility["natural"])
+            for fixture in ("controlled", "compositional"):
+                self.assertTrue((output / f"{fixture}_evaluator_records.jsonl").exists())
+
+
 class AttackerErrorTests(unittest.TestCase):
     def test_mean_absolute_error_and_within_one(self):
         from pafr.analysis import method_metrics

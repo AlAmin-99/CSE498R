@@ -104,6 +104,17 @@ def evaluate(data_dir, modes=MODES, unseal=False, router_factory=None):
     return results
 
 
+def method_utility(data_dir, method, model, count_limit, k, unseal=False):
+    """Ordinary-task utility of one protocol method: ``summarize`` over both modes.
+
+    Each case gets a fresh router and gate state, so this measures basic task
+    performance, separately from the reconstruction campaigns.
+    """
+    def factory(view):
+        return build_method(method, view, model, count_limit, k, unseal=unseal)
+    return summarize(evaluate(data_dir, MODES, unseal=unseal, router_factory=factory))
+
+
 def summarize(results):
     """Aggregate pass counts per mode and per family, plus the confusion matrix."""
     summary = {}

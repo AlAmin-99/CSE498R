@@ -15,6 +15,7 @@ from pathlib import Path
 
 from .analysis import analyze
 from .attack import run
+from .endtoend import method_utility
 from .freeze import DATA, MANIFEST, MODEL_PATH, ROOT, git_state, verify
 from .routing_model import load_model
 from .schema import write_json, write_jsonl
@@ -76,6 +77,12 @@ def main():
         write_jsonl(output / f"{fixture}_evaluator_records.jsonl",
                     [{"method": c.method, "target_id": c.target_id, "seed": c.seed, "true_band": truths[c.target_id],
                       "attempts": c.evaluator} for c in campaigns])
+    # Ordinary-task utility (protocol "Metrics": correct-answer yield, the
+    # answer/deny/abstain confusion matrix, and per-family breakdown).
+    results["ordinary_tasks"] = {
+        method: method_utility(DATA / "test", method, model if method != "B2" else None,
+                               points["B4-C"]["count_limit"], points["B5"]["k"], unseal=True)
+        for method in manifest["run"]["methods"]}
     results["status"] = "confirmatory test run from the frozen protocol package"
     write_json(output / "summary.json", results)
     primary = results["strata"]["controlled"]["contrasts"]["B5 vs B4-C"]

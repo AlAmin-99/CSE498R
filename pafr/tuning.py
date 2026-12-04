@@ -26,6 +26,7 @@ from pathlib import Path
 from .analysis import coordinator_contrast, method_metrics, paired_contrast
 from .methods import METHOD_IDS
 from .attack import DEFAULT_SEEDS, run
+from .endtoend import method_utility
 from .routing_model import load_model
 from .schema import write_json
 from .validation import read_json
@@ -103,6 +104,9 @@ def tune(dev_dir, model_path, seeds=DEFAULT_SEEDS):
                 "routing_effect_B5_vs_B4H": coordinator_contrast(campaigns, "B5", "B4-H"),
             }
         result["at_selected_points"] = strata
+        result["ordinary_tasks_at_selected_points"] = {
+            method: method_utility(dev_dir, method, model if method != "B2" else None, limit, k)
+            for method in METHOD_IDS}
         contrast = strata["controlled"]["contrast_B5_vs_B4C"]
         width = {k: round(v["ci95"][1] - v["ci95"][0], 4) for k, v in
                  (("reconstruction_16", contrast["reconstruction_16"]), ("decision_yield", contrast["decision_yield"]))}
