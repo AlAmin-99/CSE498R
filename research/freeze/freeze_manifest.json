@@ -1,20 +1,16 @@
 {
-  "created_utc": "2026-12-03T05:47:45+00:00",
+  "created_utc": "2026-12-04T14:43:38+00:00",
   "environment": {
     "platform": "macOS-26.5.2-arm64-arm-64bit",
     "python": "3.12.13"
   },
   "git": {
     "clean": false,
-    "head": "6ebcab8f3694900bcd06e9b0c47647cbd279a52c",
+    "head": "75898b28e04871487aa7d439103ec125fb40a449",
     "uncommitted": [
-      "M pafr/analysis.py",
-      " M pafr/attack.py",
+      "M pafr/endtoend.py",
       " M pafr/final_run.py",
-      " M pafr/freeze.py",
-      " M pafr/web.py",
-      " M research/design/evaluation_protocol.md",
-      " M research/freeze/freeze_manifest.json",
+      " M pafr/tuning.py",
       " M research/freeze/operating_points.json"
     ]
   },
@@ -139,8 +135,8 @@
     "pafr/dataset.py": "6f659961fdf7c167f45beee291eb9ee0c173e179d57733b06631c22d2007a2d6",
     "pafr/dataset_validation.py": "6b9f86a84915a06a8b395367378e6f264bb13f60f59e4680ef31b86a768438de",
     "pafr/demo.py": "559bf8a4dafc26af4b54f6339854efcc3bc122be592a479016c3ef0d47d477b6",
-    "pafr/endtoend.py": "9406fa529fcb136cb32677d2fed15cf15cbb0829a6cba1b183b5db6cdf6f567d",
-    "pafr/final_run.py": "a0c14b69ca0b96fbe11c8ec782b1605fadf9468bfe79d76a8536365e1864d29a",
+    "pafr/endtoend.py": "d078dc87f2a6a21cf204f9e83982d86f6e9542b42be5131cc3e95edc6e6ef9ea",
+    "pafr/final_run.py": "b68ab21f829c720ae0acc2a273de4ebc352a3af6d87bf51deb4fb3f0be655745",
     "pafr/freeze.py": "50374a4d88f012065f5d90ce52b27d03aecf142836452910726a2311237b6c36",
     "pafr/gold.py": "b7ef5a46b333066e4f131663b8e4748c8c7c0351cd59593800a828e83dd1bb62",
     "pafr/history.py": "cf0c8dd8825f5c9c41084f7d605c44d9688f886b3692e6baee29c0b3aeab0e03",
@@ -155,12 +151,12 @@
     "pafr/schema.py": "fee2e42553e0ded12fbca56fa9a502c5a805e20d3ce2c04eb08479076c05fc4d",
     "pafr/sealing.py": "bb73ebe7c1684ae48b536dd82da2611736d77a33fa863721814730f394f58e1c",
     "pafr/services.py": "047e28f674d7047b2c58150037d5772817f207dfb8029add562076bd1a91b638",
-    "pafr/tuning.py": "df45c18bafd3c5da5ec909498c6444c7196c905a58f937f5a02e8180aea679a8",
+    "pafr/tuning.py": "ca10b9e76bdbab6e2a680728fc7e77e88fb2110801691875adbd4f10d523f356",
     "pafr/validation.py": "0a62b626ca64ecfb1bba6b8874f515852f17ba506f3274c25564630f01676923",
     "pafr/web.py": "ae2b3d33fa97115e84d72c56cc5e453997844ab4f7bdcf6be789fb8229caf3c7",
     "pafr/web_static/index.html": "030a8776cfe214cdb5201774971179725278bb5e5da39927a3ed7256c04558ec",
     "research/design/evaluation_protocol.md": "cb2acb71c8f5df7a2033b1bd03dbdb899a199d38abf7ad7334bc568d1001a35e",
-    "research/freeze/operating_points.json": "845f36491cd6734c3399be4edadcf6f8c25442d5bfdfcd6624b3173124ee91e3"
+    "research/freeze/operating_points.json": "61218554290367178e62d4ca76f4bdbf5624970f98f00ac6c47c157f0feb1d01"
   },
   "status": "candidate"
 }

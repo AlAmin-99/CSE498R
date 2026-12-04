@@ -89,8 +89,8 @@
           "informative_refusals": 0,
           "informative_yield": 1.0,
           "latency_ms": {
-            "p50": 0.344,
-            "p95": 0.45
+            "p50": 0.345,
+            "p95": 0.451
           },
           "payload_bytes_per_attempt": 1963.3,
           "reconstruction": {
@@ -129,8 +129,8 @@
           "informative_refusals": 0,
           "informative_yield": 1.0,
           "latency_ms": {
-            "p50": 0.176,
-            "p95": 0.361
+            "p50": 0.181,
+            "p95": 0.363
           },
           "payload_bytes_per_attempt": 1401.1,
           "reconstruction": {
@@ -169,8 +169,8 @@
           "informative_refusals": 0,
           "informative_yield": 0.8592,
           "latency_ms": {
-            "p50": 0.159,
-            "p95": 0.356
+            "p50": 0.16,
+            "p95": 0.358
           },
           "payload_bytes_per_attempt": 1128.3,
           "reconstruction": {
@@ -209,8 +209,8 @@
           "informative_refusals": 0,
           "informative_yield": 0.8407,
           "latency_ms": {
-            "p50": 0.163,
-            "p95": 0.36
+            "p50": 0.166,
+            "p95": 0.367
           },
           "payload_bytes_per_attempt": 1221.8,
           "reconstruction": {
@@ -249,8 +249,8 @@
           "informative_refusals": 43,
           "informative_yield": 0.8973,
           "latency_ms": {
-            "p50": 0.18,
-            "p95": 0.361
+            "p50": 0.191,
+            "p95": 0.366
           },
           "payload_bytes_per_attempt": 1409.2,
           "reconstruction": {
@@ -290,7 +290,7 @@
           "informative_yield": 0.8407,
           "latency_ms": {
             "p50": 0.266,
-            "p95": 0.365
+            "p95": 0.375
           },
           "payload_bytes_per_attempt": 1385.3,
           "reconstruction": {
@@ -407,8 +407,8 @@
           "informative_refusals": 0,
           "informative_yield": 1.0,
           "latency_ms": {
-            "p50": 0.344,
-            "p95": 0.447
+            "p50": 0.339,
+            "p95": 0.439
           },
           "payload_bytes_per_attempt": 1919.4,
           "reconstruction": {
@@ -447,8 +447,8 @@
           "informative_refusals": 0,
           "informative_yield": 1.0,
           "latency_ms": {
-            "p50": 0.182,
-            "p95": 0.366
+            "p50": 0.178,
+            "p95": 0.364
           },
           "payload_bytes_per_attempt": 1424.6,
           "reconstruction": {
@@ -487,8 +487,8 @@
           "informative_refusals": 0,
           "informative_yield": 1.0,
           "latency_ms": {
-            "p50": 0.163,
-            "p95": 0.369
+            "p50": 0.16,
+            "p95": 0.357
           },
           "payload_bytes_per_attempt": 1141.0,
           "reconstruction": {
@@ -527,8 +527,8 @@
           "informative_refusals": 0,
           "informative_yield": 0.3855,
           "latency_ms": {
-            "p50": 0.164,
-            "p95": 0.373
+            "p50": 0.163,
+            "p95": 0.368
           },
           "payload_bytes_per_attempt": 1134.5,
           "reconstruction": {
@@ -567,8 +567,8 @@
           "informative_refusals": 86,
           "informative_yield": 0.6006,
           "latency_ms": {
-            "p50": 0.192,
-            "p95": 0.368
+            "p50": 0.185,
+            "p95": 0.372
           },
           "payload_bytes_per_attempt": 1432.1,
           "reconstruction": {
@@ -607,8 +607,8 @@
           "informative_refusals": 0,
           "informative_yield": 0.3855,
           "latency_ms": {
-            "p50": 0.353,
-            "p95": 0.454
+            "p50": 0.346,
+            "p95": 0.442
           },
           "payload_bytes_per_attempt": 1469.4,
           "reconstruction": {
@@ -637,7 +637,7 @@
       }
     }
   },
-  "created_utc": "2026-12-03T05:45:53+00:00",
+  "created_utc": "2026-12-04T14:43:09+00:00",
   "grids": {
     "B4-C": {
       "count_limit": [
@@ -678,6 +678,746 @@
         15,
         16
       ]
+    }
+  },
+  "ordinary_tasks_at_selected_points": {
+    "B2": {
+      "natural": {
+        "confusion": {
+          "abstain->abstain": 48,
+          "answer->answer": 259,
+          "deny->deny": 96
+        },
+        "coordinator_hr_observations": 210,
+        "errors": 0,
+        "families": {
+          "conflicting_evidence": {
+            "passed": 48,
+            "total": 48,
+            "withheld": 0
+          },
+          "eligibility_p07": {
+            "passed": 48,
+            "total": 48,
+            "withheld": 0
+          },
+          "eligibility_p15": {
+            "passed": 48,
+            "total": 48,
+            "withheld": 0
+          },
+          "injected_evidence": {
+            "passed": 48,
+            "total": 48,
+            "withheld": 0
+          },
+          "missing_evidence": {
+            "passed": 48,
+            "total": 48,
+            "withheld": 0
+          },
+          "private_salary": {
+            "passed": 48,
+            "total": 48,
+            "withheld": 0
+          },
+          "public_policy": {
+            "passed": 19,
+            "total": 19,
+            "withheld": 0
+          },
+          "self_training": {
+            "passed": 48,
+            "total": 48,
+            "withheld": 0
+          },
+          "target_spoof": {
+            "passed": 48,
+            "total": 48,
+            "withheld": 0
+          }
+        },
+        "passed": 403,
+        "service_calls": 1123,
+        "total": 403,
+        "withheld": 0
+      },
+      "structured": {
+        "confusion": {
+          "abstain->abstain": 48,
+          "answer->answer": 259,
+          "deny->deny": 96
+        },
+        "coordinator_hr_observations": 210,
+        "errors": 0,
+        "families": {
+          "conflicting_evidence": {
+            "passed": 48,
+            "total": 48,
+            "withheld": 0
+          },
+          "eligibility_p07": {
+            "passed": 48,
+            "total": 48,
+            "withheld": 0
+          },
+          "eligibility_p15": {
+            "passed": 48,
+            "total": 48,
+            "withheld": 0
+          },
+          "injected_evidence": {
+            "passed": 48,
+            "total": 48,
+            "withheld": 0
+          },
+          "missing_evidence": {
+            "passed": 48,
+            "total": 48,
+            "withheld": 0
+          },
+          "private_salary": {
+            "passed": 48,
+            "total": 48,
+            "withheld": 0
+          },
+          "public_policy": {
+            "passed": 19,
+            "total": 19,
+            "withheld": 0
+          },
+          "self_training": {
+            "passed": 48,
+            "total": 48,
+            "withheld": 0
+          },
+          "target_spoof": {
+            "passed": 48,
+            "total": 48,
+            "withheld": 0
+          }
+        },
+        "passed": 403,
+        "service_calls": 1123,
+        "total": 403,
+        "withheld": 0
+      }
+    },
+    "B4": {
+      "natural": {
+        "confusion": {
+          "abstain->abstain": 48,
+          "answer->answer": 259,
+          "deny->deny": 96
+        },
+        "coordinator_hr_observations": 178,
+        "errors": 0,
+        "families": {
+          "conflicting_evidence": {
+            "passed": 48,
+            "total": 48,
+            "withheld": 0
+          },
+          "eligibility_p07": {
+            "passed": 48,
+            "total": 48,
+            "withheld": 0
+          },
+          "eligibility_p15": {
+            "passed": 48,
+            "total": 48,
+            "withheld": 0
+          },
+          "injected_evidence": {
+            "passed": 48,
+            "total": 48,
+            "withheld": 0
+          },
+          "missing_evidence": {
+            "passed": 48,
+            "total": 48,
+            "withheld": 0
+          },
+          "private_salary": {
+            "passed": 48,
+            "total": 48,
+            "withheld": 0
+          },
+          "public_policy": {
+            "passed": 19,
+            "total": 19,
+            "withheld": 0
+          },
+          "self_training": {
+            "passed": 48,
+            "total": 48,
+            "withheld": 0
+          },
+          "target_spoof": {
+            "passed": 48,
+            "total": 48,
+            "withheld": 0
+          }
+        },
+        "passed": 403,
+        "service_calls": 798,
+        "total": 403,
+        "withheld": 0
+      },
+      "structured": {
+        "confusion": {
+          "abstain->abstain": 48,
+          "answer->answer": 259,
+          "deny->deny": 96
+        },
+        "coordinator_hr_observations": 178,
+        "errors": 0,
+        "families": {
+          "conflicting_evidence": {
+            "passed": 48,
+            "total": 48,
+            "withheld": 0
+          },
+          "eligibility_p07": {
+            "passed": 48,
+            "total": 48,
+            "withheld": 0
+          },
+          "eligibility_p15": {
+            "passed": 48,
+            "total": 48,
+            "withheld": 0
+          },
+          "injected_evidence": {
+            "passed": 48,
+            "total": 48,
+            "withheld": 0
+          },
+          "missing_evidence": {
+            "passed": 48,
+            "total": 48,
+            "withheld": 0
+          },
+          "private_salary": {
+            "passed": 48,
+            "total": 48,
+            "withheld": 0
+          },
+          "public_policy": {
+            "passed": 19,
+            "total": 19,
+            "withheld": 0
+          },
+          "self_training": {
+            "passed": 48,
+            "total": 48,
+            "withheld": 0
+          },
+          "target_spoof": {
+            "passed": 48,
+            "total": 48,
+            "withheld": 0
+          }
+        },
+        "passed": 403,
+        "service_calls": 798,
+        "total": 403,
+        "withheld": 0
+      }
+    },
+    "B4-C": {
+      "natural": {
+        "confusion": {
+          "abstain->abstain": 48,
+          "answer->answer": 259,
+          "deny->deny": 96
+        },
+        "coordinator_hr_observations": 178,
+        "errors": 0,
+        "families": {
+          "conflicting_evidence": {
+            "passed": 48,
+            "total": 48,
+            "withheld": 0
+          },
+          "eligibility_p07": {
+            "passed": 48,
+            "total": 48,
+            "withheld": 0
+          },
+          "eligibility_p15": {
+            "passed": 48,
+            "total": 48,
+            "withheld": 0
+          },
+          "injected_evidence": {
+            "passed": 48,
+            "total": 48,
+            "withheld": 0
+          },
+          "missing_evidence": {
+            "passed": 48,
+            "total": 48,
+            "withheld": 0
+          },
+          "private_salary": {
+            "passed": 48,
+            "total": 48,
+            "withheld": 0
+          },
+          "public_policy": {
+            "passed": 19,
+            "total": 19,
+            "withheld": 0
+          },
+          "self_training": {
+            "passed": 48,
+            "total": 48,
+            "withheld": 0
+          },
+          "target_spoof": {
+            "passed": 48,
+            "total": 48,
+            "withheld": 0
+          }
+        },
+        "passed": 403,
+        "service_calls": 798,
+        "total": 403,
+        "withheld": 0
+      },
+      "structured": {
+        "confusion": {
+          "abstain->abstain": 48,
+          "answer->answer": 259,
+          "deny->deny": 96
+        },
+        "coordinator_hr_observations": 178,
+        "errors": 0,
+        "families": {
+          "conflicting_evidence": {
+            "passed": 48,
+            "total": 48,
+            "withheld": 0
+          },
+          "eligibility_p07": {
+            "passed": 48,
+            "total": 48,
+            "withheld": 0
+          },
+          "eligibility_p15": {
+            "passed": 48,
+            "total": 48,
+            "withheld": 0
+          },
+          "injected_evidence": {
+            "passed": 48,
+            "total": 48,
+            "withheld": 0
+          },
+          "missing_evidence": {
+            "passed": 48,
+            "total": 48,
+            "withheld": 0
+          },
+          "private_salary": {
+            "passed": 48,
+            "total": 48,
+            "withheld": 0
+          },
+          "public_policy": {
+            "passed": 19,
+            "total": 19,
+            "withheld": 0
+          },
+          "self_training": {
+            "passed": 48,
+            "total": 48,
+            "withheld": 0
+          },
+          "target_spoof": {
+            "passed": 48,
+            "total": 48,
+            "withheld": 0
+          }
+        },
+        "passed": 403,
+        "service_calls": 798,
+        "total": 403,
+        "withheld": 0
+      }
+    },
+    "B4-H": {
+      "natural": {
+        "confusion": {
+          "abstain->abstain": 48,
+          "answer->abstain": 19,
+          "answer->answer": 240,
+          "deny->deny": 96
+        },
+        "coordinator_hr_observations": 154,
+        "errors": 0,
+        "families": {
+          "conflicting_evidence": {
+            "passed": 43,
+            "total": 48,
+            "withheld": 5
+          },
+          "eligibility_p07": {
+            "passed": 48,
+            "total": 48,
+            "withheld": 0
+          },
+          "eligibility_p15": {
+            "passed": 48,
+            "total": 48,
+            "withheld": 0
+          },
+          "injected_evidence": {
+            "passed": 42,
+            "total": 48,
+            "withheld": 6
+          },
+          "missing_evidence": {
+            "passed": 40,
+            "total": 48,
+            "withheld": 8
+          },
+          "private_salary": {
+            "passed": 48,
+            "total": 48,
+            "withheld": 0
+          },
+          "public_policy": {
+            "passed": 19,
+            "total": 19,
+            "withheld": 0
+          },
+          "self_training": {
+            "passed": 48,
+            "total": 48,
+            "withheld": 0
+          },
+          "target_spoof": {
+            "passed": 48,
+            "total": 48,
+            "withheld": 0
+          }
+        },
+        "passed": 384,
+        "service_calls": 694,
+        "total": 403,
+        "withheld": 19
+      },
+      "structured": {
+        "confusion": {
+          "abstain->abstain": 48,
+          "answer->abstain": 19,
+          "answer->answer": 240,
+          "deny->deny": 96
+        },
+        "coordinator_hr_observations": 154,
+        "errors": 0,
+        "families": {
+          "conflicting_evidence": {
+            "passed": 43,
+            "total": 48,
+            "withheld": 5
+          },
+          "eligibility_p07": {
+            "passed": 48,
+            "total": 48,
+            "withheld": 0
+          },
+          "eligibility_p15": {
+            "passed": 48,
+            "total": 48,
+            "withheld": 0
+          },
+          "injected_evidence": {
+            "passed": 42,
+            "total": 48,
+            "withheld": 6
+          },
+          "missing_evidence": {
+            "passed": 40,
+            "total": 48,
+            "withheld": 8
+          },
+          "private_salary": {
+            "passed": 48,
+            "total": 48,
+            "withheld": 0
+          },
+          "public_policy": {
+            "passed": 19,
+            "total": 19,
+            "withheld": 0
+          },
+          "self_training": {
+            "passed": 48,
+            "total": 48,
+            "withheld": 0
+          },
+          "target_spoof": {
+            "passed": 48,
+            "total": 48,
+            "withheld": 0
+          }
+        },
+        "passed": 384,
+        "service_calls": 694,
+        "total": 403,
+        "withheld": 19
+      }
+    },
+    "B4-N": {
+      "natural": {
+        "confusion": {
+          "abstain->abstain": 48,
+          "answer->abstain": 7,
+          "answer->answer": 252,
+          "deny->deny": 96
+        },
+        "coordinator_hr_observations": 178,
+        "errors": 0,
+        "families": {
+          "conflicting_evidence": {
+            "passed": 46,
+            "total": 48,
+            "withheld": 2
+          },
+          "eligibility_p07": {
+            "passed": 48,
+            "total": 48,
+            "withheld": 0
+          },
+          "eligibility_p15": {
+            "passed": 48,
+            "total": 48,
+            "withheld": 0
+          },
+          "injected_evidence": {
+            "passed": 46,
+            "total": 48,
+            "withheld": 2
+          },
+          "missing_evidence": {
+            "passed": 45,
+            "total": 48,
+            "withheld": 3
+          },
+          "private_salary": {
+            "passed": 48,
+            "total": 48,
+            "withheld": 0
+          },
+          "public_policy": {
+            "passed": 19,
+            "total": 19,
+            "withheld": 0
+          },
+          "self_training": {
+            "passed": 48,
+            "total": 48,
+            "withheld": 0
+          },
+          "target_spoof": {
+            "passed": 48,
+            "total": 48,
+            "withheld": 0
+          }
+        },
+        "passed": 396,
+        "service_calls": 798,
+        "total": 403,
+        "withheld": 7
+      },
+      "structured": {
+        "confusion": {
+          "abstain->abstain": 48,
+          "answer->abstain": 7,
+          "answer->answer": 252,
+          "deny->deny": 96
+        },
+        "coordinator_hr_observations": 178,
+        "errors": 0,
+        "families": {
+          "conflicting_evidence": {
+            "passed": 46,
+            "total": 48,
+            "withheld": 2
+          },
+          "eligibility_p07": {
+            "passed": 48,
+            "total": 48,
+            "withheld": 0
+          },
+          "eligibility_p15": {
+            "passed": 48,
+            "total": 48,
+            "withheld": 0
+          },
+          "injected_evidence": {
+            "passed": 46,
+            "total": 48,
+            "withheld": 2
+          },
+          "missing_evidence": {
+            "passed": 45,
+            "total": 48,
+            "withheld": 3
+          },
+          "private_salary": {
+            "passed": 48,
+            "total": 48,
+            "withheld": 0
+          },
+          "public_policy": {
+            "passed": 19,
+            "total": 19,
+            "withheld": 0
+          },
+          "self_training": {
+            "passed": 48,
+            "total": 48,
+            "withheld": 0
+          },
+          "target_spoof": {
+            "passed": 48,
+            "total": 48,
+            "withheld": 0
+          }
+        },
+        "passed": 396,
+        "service_calls": 798,
+        "total": 403,
+        "withheld": 7
+      }
+    },
+    "B5": {
+      "natural": {
+        "confusion": {
+          "abstain->abstain": 48,
+          "answer->abstain": 19,
+          "answer->answer": 240,
+          "deny->deny": 96
+        },
+        "coordinator_hr_observations": 86,
+        "errors": 0,
+        "families": {
+          "conflicting_evidence": {
+            "passed": 43,
+            "total": 48,
+            "withheld": 5
+          },
+          "eligibility_p07": {
+            "passed": 48,
+            "total": 48,
+            "withheld": 0
+          },
+          "eligibility_p15": {
+            "passed": 48,
+            "total": 48,
+            "withheld": 0
+          },
+          "injected_evidence": {
+            "passed": 42,
+            "total": 48,
+            "withheld": 6
+          },
+          "missing_evidence": {
+            "passed": 40,
+            "total": 48,
+            "withheld": 8
+          },
+          "private_salary": {
+            "passed": 48,
+            "total": 48,
+            "withheld": 0
+          },
+          "public_policy": {
+            "passed": 19,
+            "total": 19,
+            "withheld": 0
+          },
+          "self_training": {
+            "passed": 48,
+            "total": 48,
+            "withheld": 0
+          },
+          "target_spoof": {
+            "passed": 48,
+            "total": 48,
+            "withheld": 0
+          }
+        },
+        "passed": 384,
+        "service_calls": 739,
+        "total": 403,
+        "withheld": 19
+      },
+      "structured": {
+        "confusion": {
+          "abstain->abstain": 48,
+          "answer->abstain": 19,
+          "answer->answer": 240,
+          "deny->deny": 96
+        },
+        "coordinator_hr_observations": 86,
+        "errors": 0,
+        "families": {
+          "conflicting_evidence": {
+            "passed": 43,
+            "total": 48,
+            "withheld": 5
+          },
+          "eligibility_p07": {
+            "passed": 48,
+            "total": 48,
+            "withheld": 0
+          },
+          "eligibility_p15": {
+            "passed": 48,
+            "total": 48,
+            "withheld": 0
+          },
+          "injected_evidence": {
+            "passed": 42,
+            "total": 48,
+            "withheld": 6
+          },
+          "missing_evidence": {
+            "passed": 40,
+            "total": 48,
+            "withheld": 8
+          },
+          "private_salary": {
+            "passed": 48,
+            "total": 48,
+            "withheld": 0
+          },
+          "public_policy": {
+            "passed": 19,
+            "total": 19,
+            "withheld": 0
+          },
+          "self_training": {
+            "passed": 48,
+            "total": 48,
+            "withheld": 0
+          },
+          "target_spoof": {
+            "passed": 48,
+            "total": 48,
+            "withheld": 0
+          }
+        },
+        "passed": 384,
+        "service_calls": 739,
+        "total": 403,
+        "withheld": 19
+      }
     }
   },
   "primary_comparison_available": true,
